@@ -1,0 +1,14 @@
+<% content_for :title, @project.name %>
+<%= link_to "Projects", workspace_path(@workspace), class: "breadcrumb" %>
+<div class="page-head">
+  <div><h1><%= @project.name %></h1><span class="status <%= @project.status %>"><%= @project.status.humanize %></span></div>
+  <% if current_ability.can?(:update, @project) %>
+    <div class="actions">
+      <%= link_to "Edit project", edit_workspace_project_path(@workspace, @project), class: "button" %>
+      <% if current_ability.can?(:destroy, @project) %>
+        <%= button_to "Delete project", workspace_project_path(@workspace, @project), method: :delete, class: "danger" %>
+      <% end %>
+    </div>
+  <% end %>
+</div>
+<section class="card"><h2>Description</h2><p class="description"><%= @project.description.presence || "No description yet." %></p></section>

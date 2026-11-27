@@ -1,0 +1,19 @@
+<% content_for :title, "Billing" %>
+<div class="page-head">
+  <div><h1>Billing</h1><p class="muted">Current plan: <strong><%= @workspace.pro? ? "Pro" : "Free" %></strong>
+    <% unless @workspace.subscription_status == "free" %> · <%= @workspace.subscription_status.humanize %><% end %></p></div>
+  <% if StripeBilling.configured? && @workspace.stripe_customer_id.present? %>
+    <%= button_to "Open billing portal", portal_workspace_billing_path(@workspace) %>
+  <% end %>
+</div>
+<% unless StripeBilling.configured? %><p class="flash">Configure Stripe test credentials to enable checkout and the billing portal.</p><% end %>
+<div class="grid">
+  <section class="card"><h2>Free</h2><p class="price">$0</p><p>Projects, workspace membership, and the REST API.</p></section>
+  <section class="card">
+    <h2>Pro</h2>
+    <p>A recurring test subscription. Stripe Checkout displays the configured price and billing interval.</p>
+    <% if StripeBilling.configured? && !@workspace.pro? %>
+      <%= button_to "Upgrade to Pro", checkout_workspace_billing_path(@workspace), class: "primary" %>
+    <% end %>
+  </section>
+</div>

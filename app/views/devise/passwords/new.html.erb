@@ -1,0 +1,9 @@
+<% content_for :title, "Reset password" %>
+<section class="auth card">
+  <h1>Reset password</h1>
+  <%= render "shared/errors", errors: resource.errors.full_messages %>
+  <%= form_with scope: resource_name, model: resource, url: password_path(resource_name), method: :post do |form| %>
+    <div class="field"><%= form.label :email %><%= form.email_field :email, required: true, autofocus: true, autocomplete: "email" %></div>
+    <div><%= form.submit "Send reset link" %></div>
+  <% end %>
+</section>

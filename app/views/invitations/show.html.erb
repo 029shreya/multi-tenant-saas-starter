@@ -1,0 +1,20 @@
+<% content_for :title, "Join #{@workspace.name}" %>
+<section class="auth card">
+  <h1>Join <%= @workspace.name %></h1>
+  <p><%= @invitation.email %> was invited as a <%= @invitation.role %>.</p>
+  <%= render "shared/errors", errors: @errors || [] %>
+  <% if user_signed_in? && current_user.email != @invitation.email %>
+    <p>Sign out, then open the invitation again with the invited email.</p>
+  <% elsif @existing_user && !user_signed_in? %>
+    <%= button_to "Sign in to accept", join_path, params: { token: params[:token] }, class: "primary" %>
+  <% else %>
+    <%= form_with scope: :user, url: join_path do |form| %>
+      <%= hidden_field_tag :token, params[:token] %>
+      <% unless user_signed_in? %>
+        <div class="field"><%= form.label :password %><%= form.password_field :password, required: true, autocomplete: "new-password" %></div>
+        <div class="field"><%= form.label :password_confirmation %><%= form.password_field :password_confirmation, required: true, autocomplete: "new-password" %></div>
+      <% end %>
+      <div><%= form.submit "Accept invitation" %></div>
+    <% end %>
+  <% end %>
+</section>

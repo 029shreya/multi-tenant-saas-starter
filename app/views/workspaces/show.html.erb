@@ -1,0 +1,21 @@
+<% content_for :title, "Projects" %>
+<div class="page-head">
+  <div><h1>Projects</h1><p class="muted">Track work across <%= @workspace.name %>.</p></div>
+  <% if current_ability.can?(:create, Project.new) %>
+    <%= link_to "New project", new_workspace_project_path(@workspace), class: "button primary" %>
+  <% end %>
+</div>
+<% if @projects.any? %>
+  <div class="grid">
+    <% @projects.each do |project| %>
+      <article class="card project-card">
+        <span class="status <%= project.status %>"><%= project.status.humanize %></span>
+        <h3><%= link_to project.name, workspace_project_path(@workspace, project) %></h3>
+        <p><%= truncate(project.description.to_s, length: 115) %></p>
+      </article>
+    <% end %>
+  </div>
+  <%= paginate @projects %>
+<% else %>
+  <p class="card">No projects on this page. <%= link_to "Return to the first page", workspace_path(@workspace) if params[:page].present? %></p>
+<% end %>

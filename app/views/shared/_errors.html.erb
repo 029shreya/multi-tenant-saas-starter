@@ -1,0 +1,7 @@
+<% if errors.any? %>
+  <div class="errors" role="alert">
+    <ul>
+      <% errors.each do |message| %><li><%= message %></li><% end %>
+    </ul>
+  </div>
+<% end %>

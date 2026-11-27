@@ -1,0 +1,9 @@
+<div class="card form-card">
+  <%= render "shared/errors", errors: @project.errors.full_messages %>
+  <%= form_with model: [@workspace, @project], class: "stack" do |form| %>
+    <div class="field"><%= form.label :name %><%= form.text_field :name, required: true, maxlength: 120 %></div>
+    <div class="field"><%= form.label :description %><%= form.text_area :description, maxlength: 2000 %></div>
+    <div class="field"><%= form.label :status %><%= form.select :status, Project.statuses.keys.map { |status| [status.humanize, status] } %></div>
+    <div><%= form.submit %></div>
+  <% end %>
+</div>

@@ -1,0 +1,10 @@
+<% content_for :title, "Log in" %>
+<section class="auth card">
+  <h1>Log in</h1>
+  <%= form_with scope: resource_name, model: resource, url: session_path(resource_name) do |form| %>
+    <div class="field"><%= form.label :email %><%= form.email_field :email, required: true, autofocus: true, autocomplete: "email" %></div>
+    <div class="field"><%= form.label :password %><%= form.password_field :password, required: true, autocomplete: "current-password" %></div>
+    <div><%= form.submit "Log in" %></div>
+  <% end %>
+  <p><%= link_to "Forgot your password?", new_password_path(resource_name) %></p>
+</section>

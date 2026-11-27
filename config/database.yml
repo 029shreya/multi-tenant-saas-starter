@@ -1,0 +1,18 @@
+default: &default
+  adapter: sqlite3
+  pool: <%= ENV.fetch("DB_POOL", 10) %>
+  timeout: 5000
+  # SQLite has database-level write locks. Reserve one before billing reads.
+  default_transaction_mode: immediate
+
+development:
+  <<: *default
+  database: storage/development.sqlite3
+
+test:
+  <<: *default
+  database: storage/test.sqlite3
+
+production:
+  url: <%= ENV["DATABASE_URL"] %>
+  pool: <%= ENV.fetch("DB_POOL", 10) %>

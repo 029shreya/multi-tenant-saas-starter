@@ -1,0 +1,26 @@
+<% content_for :title, "Team" %>
+<div class="page-head"><div><h1>Team</h1><p class="muted">Manage membership in <%= @workspace.name %>.</p></div></div>
+<section class="card">
+  <h2>Members</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">Email</th><th scope="col">Role</th></tr></thead>
+      <tbody>
+        <% @memberships.each do |membership| %>
+          <tr><td><%= membership.user.email %></td><td><span class="status"><%= membership.role.humanize %></span></td></tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</section>
+<% if current_ability.can?(:create, Invitation.new(role: "member")) %>
+  <section class="card form-card section-gap">
+    <h2>Invite a teammate</h2>
+    <%= form_with scope: :invitation, url: workspace_invitations_path(@workspace), class: "stack" do |form| %>
+      <div class="field"><%= form.label :email %><%= form.email_field :email, required: true %></div>
+      <% roles = @membership.owner? ? [["Member", "member"], ["Admin", "admin"]] : [["Member", "member"]] %>
+      <div class="field"><%= form.label :role %><%= form.select :role, roles %></div>
+      <div><%= form.submit "Send invitation" %></div>
+    <% end %>
+  </section>
+<% end %>

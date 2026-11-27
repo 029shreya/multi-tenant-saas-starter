@@ -1,0 +1,10 @@
+<% content_for :title, "Workspaces" %>
+<div class="page-head"><div><h1>Workspaces</h1><p class="muted">Choose a workspace to open its projects.</p></div></div>
+<div class="grid">
+  <% @workspaces.each do |workspace| %>
+    <article class="card">
+      <h2><%= link_to workspace.name, workspace_path(workspace) %></h2>
+    </article>
+  <% end %>
+</div>
+<% if @workspaces.empty? %><p class="card">Your joined workspaces will appear here.</p><% end %>
